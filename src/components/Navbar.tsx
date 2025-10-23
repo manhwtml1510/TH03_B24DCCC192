@@ -1,21 +1,29 @@
-import { Link } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import "../css/Navbar.css";
 
-const Navbar = () => {
+export const Navbar = () => {
+  const navigate = useNavigate();
+
   return (
-    <nav style={{ backgroundColor: "#1976d2", padding: "10px" }}>
-      <Link to="/" style={linkStyle}>Trang chủ</Link>
-      <Link to="/bai1" style={linkStyle}>Bài 1</Link>
-      <Link to="/bai2" style={linkStyle}>Bài 2</Link>
-      <Link to="/bai3" style={linkStyle}>Bài 3</Link>
+    <nav className="navbar">
+      <div className="navbar-logo" onClick={() => navigate("/")}>
+        <span>Quản lý bài viết</span>
+      </div>
+      <div className="navbar-links">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) => (isActive ? "active" : "")}
+        >
+          Trang chủ
+        </NavLink>
+        <NavLink
+          to="/create"
+          className={({ isActive }) => (isActive ? "active" : "")}
+        >
+          Viết bài
+        </NavLink>
+      </div>
     </nav>
   );
 };
-
-const linkStyle: React.CSSProperties = {
-  color: "white",
-  textDecoration: "none",
-  marginRight: "20px",
-  fontWeight: "bold",
-};
-
-export default Navbar;
